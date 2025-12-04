@@ -9,21 +9,28 @@ dotenv.config();
 
 const app = express();
 
-app.use(express.json());
+const allowedOrigins = [
+  "http://localhost:5173",
+  process.env.CLIENT_URL,
+];
 
-const allowedOrigins = ["http://localhost:5173", process.env.CLIENT_URL];
-
+// CORS MUST BE FIRST
 app.use(
   cors({
     origin: allowedOrigins,
   })
 );
 
+// THEN JSON PARSER
+app.use(express.json());
+
 connectDB();
 
+// ROUTES
 app.use("/", taskRouter);
 app.use("/", boardRouter);
 
+// START SERVER
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);

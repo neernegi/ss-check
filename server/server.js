@@ -11,7 +11,13 @@ const app = express();
 
 app.use(express.json());
 
-app.use(cors());
+const allowedOrigins = ["http://localhost:5173", process.env.CLIENT_URL];
+
+app.use(
+  cors({
+    origin: allowedOrigins,
+  })
+);
 
 connectDB();
 

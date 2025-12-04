@@ -1,0 +1,28 @@
+# Backend
+node_modules
+.env
+logs
+*.log
+
+# Frontend
+client/node_modules
+client/dist
+client/.env
+
+# System
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
+
+# Build
+dist
+dist-ssr
+*.local
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
